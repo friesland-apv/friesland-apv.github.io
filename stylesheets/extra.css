@@ -1,0 +1,112 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap");
+
+/* Donker thema met grote banner */
+body[data-md-color-primary][data-md-color-scheme] {
+  --accent: #d7263d;
+  --lijn: #1f3a31;
+  --md-text-font: "Archivo";
+  --md-default-bg-color: #07130f;
+  --md-default-fg-color: #fff;
+  --md-default-fg-color--light: #b9cbc2;
+  --md-default-fg-color--lighter: #6d857a;
+  --md-default-fg-color--lightest: #1f3a31;
+  --md-typeset-color: #e3ece7;
+  --md-typeset-a-color: #f2c14e;
+  --md-primary-fg-color: #07130f;
+  --md-primary-bg-color: #fff;
+  --md-primary-bg-color--light: #b9cbc2;
+  --md-accent-fg-color: var(--accent);
+  --md-footer-bg-color: #050e0b;
+  --md-footer-bg-color--dark: #050e0b;
+}
+.md-header, .md-header--shadow, .md-tabs { box-shadow: none; }
+.md-tabs { border-bottom: 1px solid var(--lijn); }
+[data-md-component="palette"] { display: none; }
+
+/* Banner: de titel van elke pagina */
+.md-typeset h1 {
+  padding: 220px 1.2rem 1.2rem;
+  border-radius: 12px;
+  background:
+    linear-gradient(to top, #07130f 5%, #07130f55),
+    url("../images/banner.jpg") center / cover,
+    #3a0f18;
+  color: #fff;
+  font-size: clamp(1rem, 3.4vw, 2.4rem);
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.md-typeset h1 strong { font-weight: inherit; }
+
+.md-typeset h3 {
+  margin-top: 2.5em;
+  padding-bottom: .7em;
+  border-bottom: 1px solid var(--lijn);
+  color: #fff;
+  font-stretch: 115%;
+  font-weight: 800;
+}
+
+/* Tabellen als rustige rijen */
+.md-typeset table:not([class]) { background: none; border: 0; box-shadow: none; }
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td { border-top: 1px solid var(--lijn); }
+
+/* Inhoudsopgave rechts */
+.md-nav--secondary .md-nav__link { padding: .35rem .6rem; border-radius: 6px; }
+.md-nav--secondary .md-nav__link--active { background: #8f1d2c; color: #fff; }
+
+@media screen and (min-width: 76.25em) {
+  body:has(.md-tabs) .md-sidebar--primary { display: none; }
+}
+
+/* Kerstsfeer */
+body {
+  background-image: radial-gradient(ellipse at top, #12352a, transparent 60%);
+  background-attachment: fixed;
+}
+.md-header { border-top: 3px solid #d7263d; }
+.md-tabs {
+  padding-bottom: 8px;
+  background: radial-gradient(circle, #ff5a5f 3px, transparent 4px) 0 100% / 120px 10px repeat-x,
+    radial-gradient(circle, #f2c14e 3px, transparent 4px) 40px 100% / 120px 10px repeat-x,
+    radial-gradient(circle, #4fd18b 3px, transparent 4px) 80px 100% / 120px 10px repeat-x,
+    #07130f;
+}
+.md-typeset h1 { border: 1px solid #f2c14e55; box-shadow: 0 18px 50px #0008; }
+.md-typeset h3 { border-image: linear-gradient(90deg, #d7263d, #f2c14e, transparent) 1; }
+
+/* Vallende sneeuw: twee lagen */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, #fff 2px, transparent 3px),
+    radial-gradient(circle, #fffc 1.5px, transparent 2.5px),
+    radial-gradient(circle, #fff9 1px, transparent 2px);
+  background-size: 300px 300px;
+  background-position: 20px 30px, 150px 180px, 240px 90px;
+  opacity: .7;
+  animation: sneeuw 12s linear infinite;
+}
+body::after {
+  background-size: 200px 200px;
+  opacity: .4;
+  animation-duration: 16s;
+}
+@keyframes sneeuw {
+  to {
+    background-position: 20px calc(30px + 600px), 150px calc(180px + 600px), 240px calc(90px + 600px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { display: none; }
+}
