@@ -12,7 +12,7 @@ copyright: Copyright &copy; 2026 - 2027 Friesland Roleplay Gemaakt door BeertjeN
 theme:
   name: material
   features:
-    # - Navigation.tabs
+    - navigation.tabs
   palette:
     - scheme: default
       toggle:
