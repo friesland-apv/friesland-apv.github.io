@@ -1,12 +1,12 @@
 # Project information
 
-site_name: Nieuweveen Roleplay - Wet En Regelgeving
-site_author: 'Nieuweveen Roleplay'
-site_url: 'https://Nieuweveen.nl/apv'
+site_name: Friesland Roleplay - Wet En Regelgeving
+site_author: 'Friesland Roleplay'
+site_url: 'https://Friesland.nl/apv'
 use_directory_urls: false
 
 # Copyright
-copyright: Copyright &copy; 2026 Nieuweveen
+copyright: Copyright &copy; 2026 - 2027 Friesland Roleplay
 
 # Configuration
 theme:
