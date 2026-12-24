@@ -1,55 +1,67 @@
-/* Modern thema */
-body[data-md-color-primary] {
-  --accent: #5b5bd6;
-  --lijn: #e6e6eb;
-  --vlak: #f6f6f8;
-  --md-primary-fg-color: #ffffff;
-  --md-primary-bg-color: #18181b;
-  --md-primary-bg-color--light: #18181b99;
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap");
+
+/* Donker thema met grote banner */
+body[data-md-color-primary][data-md-color-scheme] {
+  --accent: #e0384f;
+  --lijn: #221c1e;
+  --md-text-font: "Archivo";
+  --md-default-bg-color: #0a0708;
+  --md-default-fg-color: #fff;
+  --md-default-fg-color--light: #bdb5b7;
+  --md-default-fg-color--lighter: #6f6668;
+  --md-default-fg-color--lightest: #221c1e;
+  --md-typeset-color: #d9d3d4;
+  --md-typeset-a-color: #ff6b7d;
+  --md-primary-fg-color: #0a0708;
+  --md-primary-bg-color: #fff;
+  --md-primary-bg-color--light: #bdb5b7;
   --md-accent-fg-color: var(--accent);
+  --md-footer-bg-color: #070506;
+  --md-footer-bg-color--dark: #070506;
 }
-body[data-md-color-scheme="default"][data-md-color-primary] {
-  --md-typeset-a-color: var(--accent);
-}
-body[data-md-color-scheme="slate"][data-md-color-primary] {
-  --accent: #9d9df5;
-  --lijn: #2a2a31;
-  --vlak: #1a1a1f;
-  --md-primary-fg-color: #111114;
-  --md-primary-bg-color: #fafafa;
-  --md-primary-bg-color--light: #fafafa99;
-  --md-default-bg-color: #111114;
-  --md-typeset-color: #d4d4d8;
-  --md-typeset-a-color: var(--accent);
-  --md-footer-bg-color: #0c0c0e;
-  --md-footer-bg-color--dark: #0c0c0e;
-}
-
-.md-header, .md-tabs { box-shadow: none; }
-.md-header--shadow { box-shadow: none; }
+.md-header, .md-header--shadow, .md-tabs { box-shadow: none; }
 .md-tabs { border-bottom: 1px solid var(--lijn); }
-.md-header { border-bottom: 1px solid var(--lijn); }
-.md-search__form { background: var(--vlak); border-radius: 10px; }
+[data-md-component="palette"] { display: none; }
 
-.md-typeset { line-height: 1.75; }
+/* Banner: de titel van elke pagina */
 .md-typeset h1 {
-  color: var(--md-default-fg-color);
+  display: flex;
+  align-items: flex-end;
+  min-height: 320px;
+  padding: 0 1.2rem 1.2rem;
+  border-radius: 12px;
+  background:
+    linear-gradient(to top, #0a0708 5%, #0a070855),
+    url("../images/banner.jpg") center / cover,
+    #241014;
+  color: #fff;
+  font-size: clamp(2rem, 7vw, 4.2rem);
+  font-stretch: 125%;
   font-weight: 800;
-  letter-spacing: -.03em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
-.md-typeset h3 {
-  margin-top: 2.8em;
-  padding-bottom: .5em;
-  border-bottom: 1px solid var(--lijn);
-  font-weight: 700;
-  letter-spacing: -.01em;
-}
-.md-typeset h3:target { border-bottom: 2px solid var(--accent); }
+.md-typeset h1 strong { font-weight: inherit; }
 
-.md-typeset table:not([class]) {
-  border: 1px solid var(--lijn);
-  border-radius: 10px;
-  box-shadow: none;
+.md-typeset h3 {
+  margin-top: 2.5em;
+  padding-bottom: .7em;
+  border-bottom: 1px solid var(--lijn);
+  color: #fff;
+  font-stretch: 115%;
+  font-weight: 800;
 }
-.md-typeset table:not([class]) th { background: var(--vlak); color: var(--md-default-fg-color); }
-.md-nav__link--active { font-weight: 600; }
+
+/* Tabellen als rustige rijen */
+.md-typeset table:not([class]) { background: none; border: 0; box-shadow: none; }
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td { border-top: 1px solid var(--lijn); }
+
+/* Inhoudsopgave rechts */
+.md-nav--secondary .md-nav__link { padding: .35rem .6rem; border-radius: 6px; }
+.md-nav--secondary .md-nav__link--active { background: #1c1719; color: #fff; }
+
+@media screen and (min-width: 76.25em) {
+  body:has(.md-tabs) .md-sidebar--primary { display: none; }
+}
