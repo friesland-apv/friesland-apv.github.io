@@ -10,7 +10,7 @@ copyright: Copyright &copy; 2026 - 2027 Friesland Roleplay
 
 # Configuration
 theme:
-  name: material
+  name: BeertjeNL (Beherder van Friesland Roleplay)
   features:
     # - Navigation.tabs
   palette:
